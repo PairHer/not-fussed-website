@@ -94,6 +94,9 @@ footer .note{opacity:.7;margin-top:18px;font-size:13px}
 .recipe-list a:hover{border-color:var(--red)}
 .recipe-list b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:-.01em}
 .recipe-list span{color:var(--muted);font-weight:400}
+.hero-img{margin:8px 0 18px}
+.hero-img img{width:100%;height:auto;display:block;border-radius:22px}
+.hero-img figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .crumbs{font-size:14px;color:var(--muted);margin:0 0 14px}
 @media(max-width:860px){
   .hero .grid,.testers{grid-template-columns:minmax(0,1fr)}

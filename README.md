@@ -23,6 +23,10 @@ How a new page is added:
    cooked. List the main allergens. Nothing medical.
 5. Add the page to the top of the list in `recipes/index.html` and to `recipes/sitemap.xml`.
 6. Link to it from 1–2 related existing recipe pages (e.g. in the swaps section) where it fits naturally.
+   **Images:** the template shows the chicken page's image. A new page has no image yet, so remove
+   the `<figure class="hero-img">`, the JSON-LD `"image"` line, and set `og:image` back to
+   `https://getnotfussed.com/img/share.jpg`. Images (David's photo, or a labelled AI illustration
+   he downloads from Canva) go in `recipes/img/<page-name>.jpg`, 1200px wide, added later.
 7. Open a pull request. David checks it and merges to publish. When he's cooked it, his photos and
    own tips get added later.
 
