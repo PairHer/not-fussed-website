@@ -75,6 +75,29 @@ footer .note{opacity:.7;margin-top:18px;font-size:13px}
 .doc h2{font-size:21px;margin:26px 0 6px;letter-spacing:-.01em}
 .doc p{margin:0;color:var(--ink)}
 .bar{background:var(--red)}
+/* recipe pages (/recipes/) */
+.doc .lede{font-size:19px;margin:0 0 8px}
+.doc ul,.doc ol{padding-left:22px;margin:8px 0 0}
+.doc li{margin:6px 0}
+.doc a{color:var(--red);font-weight:600}
+.doc .facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 14px;padding:0;list-style:none}
+.doc .facts li{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:4px 14px;font-size:15px;font-weight:600}
+.safety{background:var(--card);border-left:5px solid var(--yellow);border-radius:12px;padding:14px 18px;margin-top:22px;font-size:15px}
+.app-box{background:var(--red);color:#fff;border-radius:28px;padding:24px 26px;margin:30px 0 6px}
+.doc .app-box h2{margin:0 0 6px;font-size:26px;color:#fff}
+.doc .app-box p{color:#fff8f2}
+.app-box .btn{margin-top:14px}
+.doc .app-box a.btn{color:#1C1B1A}
+.doc .recipe-list{display:grid;gap:14px;margin:24px 0 0;padding:0;list-style:none}
+.doc .recipe-list li{margin:0}
+.recipe-list a{display:block;background:var(--card);border-radius:22px;padding:18px 22px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.recipe-list a:hover{border-color:var(--red)}
+.recipe-list b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:-.01em}
+.recipe-list span{color:var(--muted);font-weight:400}
+.hero-img{margin:8px 0 18px}
+.hero-img img{width:100%;height:auto;display:block;border-radius:22px}
+.hero-img figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.crumbs{font-size:14px;color:var(--muted);margin:0 0 14px}
 @media(max-width:860px){
   .hero .grid,.testers{grid-template-columns:minmax(0,1fr)}
   .phones{height:470px}

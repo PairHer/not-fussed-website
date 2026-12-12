@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /_templates/
 
 Sitemap: https://getnotfussed.com/sitemap.xml
+Sitemap: https://getnotfussed.com/recipes/sitemap.xml
