@@ -22,10 +22,14 @@ F = {
  'spinach':        (25, 2.8, 1.6, 1.5, 0.8, 0.1, 2.1, 140),
  'double cream':   (467, 1.6, 1.7, 1.7, 50.5, 31.6, 0, 37),
  'parmesan':       (415, 36.0, 0, 0, 29.7, 19.3, 0, 600),
+ 'potato':         (77, 2.0, 17.0, 0.8, 0.1, 0.0, 1.6, 6),
+ 'egg':            (131, 12.6, 0, 0, 9.0, 2.5, 0, 140),
+ 'smoked paprika': (282, 14.1, 54.0, 10.3, 12.9, 2.1, 34.9, 68),
 }
 recipes = {
  'prawns-and-cauliflower': (2, [('oil',27),('onion',150),('garlic',6),('ginger',5),('chilli',4),('ground spices',7),
      ('cauliflower',500),('tomato',200+85),('tinned tomato',200),('salt',3),('peas',100),('raw prawns',200),('natural yoghurt',30),('vinegar',5)]),
+ 'eggs-and-potatoes': (2, [('potato',500),('oil',27),('onion',150),('smoked paprika',2.3),('egg',200)]),
  'chicken-and-spinach': (2, [('dried pasta',150),('chicken thigh',250),('olive oil',13.5),('garlic',6),('spinach',100),('double cream',100*1.0),('parmesan',30)]),
 }
 keys=['kcal','protein','carbs','sugars','fat','saturates','fibre','sodium_mg']
