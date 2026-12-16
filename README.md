@@ -35,7 +35,7 @@ Combinations to do (tick off as pages go live):
 - [x] Chicken and spinach
 - [x] Prawns and cauliflower (from a real Not Fussed pick, David's photo)
 - [ ] Eggs and potatoes
-- [ ] Mince and tinned tomatoes
+- [x] Mince and tinned tomatoes
 - [ ] Leftover rice and eggs
 - [ ] Sausages and peppers
 - [ ] Chicken and leftover rice
