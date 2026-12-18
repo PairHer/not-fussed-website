@@ -26,11 +26,17 @@ F = {
  'tomato puree':   (76, 5.0, 12.9, 12.9, 0.3, 0.0, 2.8, 50),
  'beef stock cube':(265, 17.0, 38.0, 2.0, 4.5, 2.0, 1.5, 17000),
  'cheddar':        (416, 25.4, 0.1, 0.1, 34.9, 21.7, 0, 720),
+ 'egg':            (131, 12.6, 0, 0, 9.0, 2.5, 0, 140),
+ 'cooked rice':    (131, 2.8, 31.1, 0, 0.4, 0.1, 0.5, 1),
+ 'spring onion':   (25, 2.0, 3.0, 2.8, 0.5, 0.1, 1.5, 7),
+ 'soy sauce':      (60, 6.0, 8.0, 3.0, 0.1, 0.0, 0.5, 5900),
+ 'sesame oil':     (899, 0, 0, 0, 99.9, 14.6, 0, 0),
 }
 recipes = {
  'prawns-and-cauliflower': (2, [('oil',27),('onion',150),('garlic',6),('ginger',5),('chilli',4),('ground spices',7),
      ('cauliflower',500),('tomato',200+85),('tinned tomato',200),('salt',3),('peas',100),('raw prawns',200),('natural yoghurt',30),('vinegar',5)]),
  'mince-and-tinned-tomatoes': (2, [('oil',13.5),('onion',150),('beef mince 12%',250),('garlic',6),('tomato puree',15),('tinned tomato',400),('beef stock cube',6),('dried pasta',150),('cheddar',30)]),
+ 'leftover-rice-and-eggs': (2, [('cooked rice',350),('egg',200),('oil',27),('spring onion',60),('peas',100),('garlic',6),('soy sauce',18),('sesame oil',4.5)]),
  'chicken-and-spinach': (2, [('dried pasta',150),('chicken thigh',250),('olive oil',13.5),('garlic',6),('spinach',100),('double cream',100*1.0),('parmesan',30)]),
 }
 keys=['kcal','protein','carbs','sugars','fat','saturates','fibre','sodium_mg']
