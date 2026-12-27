@@ -64,6 +64,11 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
 .cta{background:var(--red);color:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .cta a{color:#fff;font-weight:800}
 [hidden]{display:none!important}
+  .reacts { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .react { width: 48px; height: 48px; border-radius: 24px; border: 0; background: var(--soft); font-size: 24px; cursor: pointer; }
+  .react[aria-pressed="true"] { background: var(--red); }
+  .react:focus-visible, .order:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .order { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -158,7 +163,7 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
     return `
       <p class="kicker">Group ${esc(code)}</p>
       <h1>What are we having?</h1>
-      <p class="sub">Your mates can't decide what to cook. Chuck in what's in your fridge, vote, and I'll sort it. No app needed.</p>
+      <p class="sub">Your mates can't decide what to eat. Join in, vote, and I'll sort it. No app needed.</p>
       <div class="card" style="margin-top:auto">
         <label for="name"><b>Your name</b></label>
         <input id="name" type="text" maxlength="20" placeholder="e.g. Jo" autocomplete="given-name">
@@ -170,12 +175,12 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
 
   function lobbyView() {
     const me = state.me;
-    const members = state.members.map((m) => `<div class="member"><b>${esc(m.name)}${m.isHost ? ' 👑' : ''}</b><span>${m.ready ? '✅ ' + (m.itemCount ? m.itemCount + ' things' : 'mood only') : '⏳ adding food'}</span></div>`).join('');
+    const members = state.members.map((m) => `<div class="member"><b>${esc(m.name)}${m.isHost ? ' 👑' : ''}</b><span>${m.ready ? '✅ ' + (takeaway() ? 'in' : m.itemCount ? m.itemCount + ' things' : 'mood only') : takeaway() ? '⏳ joining' : '⏳ adding food'}</span></div>`).join('');
     const mine = me.ready && !draft.editing
-      ? `<div class="card"><h2>You're in ✅</h2><p class="hint" style="text-align:left">${esc(me.ingredients.join(', ') || 'No food, just vibes.')}${me.mood ? ' · ' + esc(MOODS.find((x) => x[0] === me.mood)?.[1]) : ''}</p><button class="btn outline" id="edit">Change it</button></div>`
+      ? `<div class="card"><h2>You're in ✅</h2><p class="hint" style="text-align:left">${esc(takeaway() ? 'Ready to vote.' : me.ingredients.join(', ') || 'No food, just vibes.')}${me.mood ? ' · ' + esc(MOODS.find((x) => x[0] === me.mood)?.[1]) : ''}</p><button class="btn outline" id="edit">Change it</button></div>`
       : inputView(me);
     return `
-      <p class="kicker">Group ${esc(state.code)}</p>
+      <p class="kicker">${takeaway() ? '🛵 Takeaway' : '🍳 Cook at home'} · Group ${esc(state.code)}</p>
       <h1>You're in, ${esc(me.name)}</h1>
       <div class="card"><h2>Who's in (${state.members.length}/${state.maxMembers})</h2>${members}</div>
       ${mine}
@@ -187,15 +192,50 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
     const moods = MOODS.map(([v, l]) => `<button class="mood" data-mood="${v}" aria-pressed="${draft.mood === v}">${l}</button>`).join('');
     return `
       <div class="card">
-        <h2>What have you got?</h2>
+        ${takeaway() ? '' : `<h2>What have you got?</h2>
         ${draft.spotting ? '<p class="hint">Having a nosey in your fridge…</p>' : me.photosLeft > 0 ? '<button class="btn outline" id="snap">📷 Snap my fridge</button><input type="file" id="photo" accept="image/*" capture="environment" hidden>' : ''}
         <div class="row"><input id="typed" class="small" type="text" placeholder="Or type it: chicken, peppers…" aria-label="Add food"><button class="plus" id="add" aria-label="Add">+</button></div>
-        ${chips ? `<div class="chips">${chips}</div>` : ''}
+        ${chips ? `<div class="chips">${chips}</div>` : ''}`}
         <h2>What are you in the mood for?</h2>
         <div class="chips">${moods}</div>
         <input id="dislikes" class="small" type="text" maxlength="120" placeholder="Anything you don't eat? (optional)" aria-label="Anything you don't eat" value="${esc(draft.dislikes)}">
-        <button class="btn" id="ready" ${(!draft.items.length && !draft.mood) || busy || draft.spotting ? 'disabled' : ''}>I'm in</button>
+        <button class="btn" id="ready" ${(!takeaway() && !draft.items.length && !draft.mood) || busy || draft.spotting ? 'disabled' : ''}>I'm in</button>
       </div>`;
+  }
+
+  const takeaway = () => state?.mode === 'takeaway';
+
+  // Where to order. Jersey: Food.je (its own site). Elsewhere: the big delivery apps. Same list as the app.
+  function orderLinks(slug) {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    if (zone === 'Europe/Jersey') {
+      const page = ['pizza', 'indian', 'chinese', 'thai'].includes(slug) ? 'jersey-takeaway/' + slug : '';
+      return [{ label: 'Food.je', url: 'https://www.food.je/' + page }];
+    }
+    if (zone.startsWith('Australia/')) return [
+      { label: 'Uber Eats', url: 'https://www.ubereats.com/au' },
+      { label: 'Menulog', url: 'https://www.menulog.com.au/' },
+      { label: 'DoorDash', url: 'https://www.doordash.com/en-AU' },
+    ];
+    if (zone === 'Pacific/Auckland') return [
+      { label: 'Uber Eats', url: 'https://www.ubereats.com/nz' },
+      { label: 'DoorDash', url: 'https://www.doordash.com/en-NZ' },
+    ];
+    return [
+      { label: 'Just Eat', url: 'https://www.just-eat.co.uk/' },
+      { label: 'Deliveroo', url: 'https://deliveroo.co.uk/' },
+      { label: 'Uber Eats', url: 'https://www.ubereats.com/gb' },
+    ];
+  }
+
+  // Quick reactions everyone sees (one each; tap again to take it back).
+  const REACTIONS = ['🍻', '☕', '📺', '😋', '🔥', '🙌'];
+  function reactionsView() {
+    const mine = state.members.find((m) => m.name === state.me.name)?.reaction;
+    const buttons = REACTIONS.map((e) => `<button class="react" data-react="${e}" aria-pressed="${mine === e}" aria-label="React ${e}" ${busy ? 'disabled' : ''}>${e}</button>`).join('');
+    const who = state.members.filter((m) => m.reaction).map((m) => esc(m.reaction + ' ' + m.name)).join('&nbsp;&nbsp; ');
+    return `<div class="card"><h2>Reactions</h2><div class="reacts">${buttons}</div>${who ? `<p class="hint">${who}</p>` : ''}</div>`;
   }
 
   function votingView() {
@@ -204,19 +244,19 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
     const next = open.find(({ i }) => !me.votes[i] && me.vetoIndex !== i);
     if (!next) {
       const rows = state.members.map((m) => `<div class="member"><b>${esc(m.name)}</b><span>${m.votesDone ? '✅ done' : '🤔 still swiping'}</span></div>`).join('');
-      return `<p class="kicker">Group ${esc(state.code)}</p><h1>Votes in. Waiting on the others…</h1><div class="card">${rows}</div>`;
+      return `<p class="kicker">Group ${esc(state.code)}</p><h1>Votes in. Waiting on the others…</h1><div class="card">${rows}</div>${reactionsView()}`;
     }
     const pos = open.findIndex(({ i }) => i === next.i) + 1;
     return `
-      <p class="kicker">Dish ${pos} of ${open.length} · swipe right for yes, left for nah</p>
+      <p class="kicker">${takeaway() ? 'Option' : 'Dish'} ${pos} of ${open.length} · swipe right for yes, left for nah</p>
       <div class="dish" id="dish" data-index="${next.i}">
-        <span class="stamp yes" id="sy">YES</span><span class="stamp no" id="sn">NAH</span>
+        <span class="stamp yes" id="sy">🍻 YES</span><span class="stamp no" id="sn">☕ NAH</span>
         <h2>${esc(next.d.title)}</h2>
         <p class="blurb">${esc(next.d.blurb)}</p>
-        <p class="meta">⏱ about ${Number(next.d.minutes) || 30} min</p>
+        ${Number(next.d.minutes) > 0 ? `<p class="meta">⏱ about ${Number(next.d.minutes)} min</p>` : ''}
         ${next.d.uses?.length ? `<p class="meta">Uses: ${esc(next.d.uses.join(', '))}</p>` : ''}
       </div>
-      <div class="votes"><button class="btn outline" data-vote="no" ${busy ? 'disabled' : ''}>👎 Nah</button><button class="btn" data-vote="yes" ${busy ? 'disabled' : ''}>👍 Yes</button></div>
+      <div class="votes"><button class="btn outline" data-vote="no" ${busy ? 'disabled' : ''}>☕ Nah</button><button class="btn" data-vote="yes" ${busy ? 'disabled' : ''}>🍻 Yes</button></div>
       ${me.vetoIndex === null ? `<button class="btn dark" data-vote="veto" ${busy ? 'disabled' : ''}>🙅 Absolutely not (1 left)</button>` : '<p class="hint">You’ve used your Absolutely not.</p>'}`;
   }
 
@@ -226,10 +266,12 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
     return `
       <p class="kicker">${r.tie ? 'Not Fussed has spoken' : 'The votes are in'}</p>
       <h1>${esc(r.line)}</h1>
-      <div class="dish" style="min-height:0"><h2>${esc(r.title)}</h2><p class="blurb">${esc(r.blurb)}</p><p class="meta">⏱ about ${Number(r.minutes) || 30} min · 👍 ${r.yes} of ${state.members.length}</p></div>
+      <div class="dish" style="min-height:0"><h2>${esc(r.title)}</h2><p class="blurb">${esc(r.blurb)}</p><p class="meta">${Number(r.minutes) > 0 ? `⏱ about ${Number(r.minutes)} min · ` : ''}🍻 ${r.yes} of ${state.members.length}</p></div>
+      ${takeaway() ? `<div class="card"><h2>Order it</h2><div class="chips">${orderLinks(r.slug).map((l) => `<a class="order" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div><p class="hint">Opens their app or website. Nothing to do with us, we just point the way.</p></div>` : ''}
+      ${reactionsView()}
       <div class="card"><h2>Jobs</h2>${jobs}</div>
       <button class="btn outline" id="share">📲 Send it to the group</button>
-      <div class="cta"><b>Can't decide what to cook on your own nights either?</b><p>Snap your fridge and Not Fussed picks one meal. <a href="/">Get the app</a></p></div>
+      <div class="cta"><b>Can't decide what to cook on your own nights?</b><p>Snap your fridge and Not Fussed picks one meal. <a href="/">Get the app</a></p></div>
       <p class="small-print">Recipes are made by AI. Always check for allergies and that food is cooked through.</p>`;
   }
 
@@ -291,11 +333,18 @@ input.small{min-height:50px;border-width:2px;font-size:16px}
         act(() => call('vote', { index, vote }));
       });
     }
+    for (const b of document.querySelectorAll('[data-react]')) {
+      b.addEventListener('click', () => {
+        const mine = state.members.find((m) => m.name === state.me.name)?.reaction;
+        act(() => call('react', { emoji: mine === b.dataset.react ? '' : b.dataset.react }));
+      });
+    }
     const dish = $('dish');
     if (dish && dish.dataset.index !== undefined && state?.status === 'voting') swipe(dish);
     $('share')?.addEventListener('click', async () => {
       const r = state.result;
-      const text = `${r.line}\n\n🍳 ${r.title}\n${r.blurb}\n\nJobs:\n${r.jobs.map((j) => j.name + ': ' + j.job).join('\n')}\n\nSorted by Not Fussed: https://getnotfussed.com`;
+      const order = takeaway() ? '\n\nOrder it:\n' + orderLinks(r.slug).map((l) => l.label + ': ' + l.url).join('\n') : '';
+      const text = `${r.line}\n\n${takeaway() ? '🛵' : '🍳'} ${r.title}\n${r.blurb}${order}\n\nJobs:\n${r.jobs.map((j) => j.name + ': ' + j.job).join('\n')}\n\nSorted by Not Fussed: https://getnotfussed.com`;
       try {
         if (navigator.share) await navigator.share({ text });
         else { await navigator.clipboard.writeText(text); alert('Copied. Paste it in the group chat.'); }
